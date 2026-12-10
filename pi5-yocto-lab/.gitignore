@@ -1,0 +1,10 @@
+build/
+tmp/
+downloads/
+sstate-cache/
+cache/
+*.wic*
+*.o
+*.ko
+/src/pi-health/pi-health
+*.key

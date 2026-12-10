@@ -1,0 +1,10 @@
+[Unit]
+Description=Pi health sampler
+
+[Service]
+ExecStart=/usr/bin/pi-health 5
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=Record trial boot and test sampler
+After=pi-health.service local-fs.target
+Wants=pi-health.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/pi-trial
+
+[Install]
+WantedBy=multi-user.target

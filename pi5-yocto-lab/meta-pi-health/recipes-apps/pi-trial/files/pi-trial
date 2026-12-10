@@ -1,0 +1,29 @@
+#!/bin/sh
+set -eu
+root=$(findmnt -n -o SOURCE /)
+case "$root" in
+    /dev/mmcblk0p2|/dev/mmcblk0p3) ;;
+    *) echo "Unknown SD root: $root"; exit 1 ;;
+esac
+# A standalone ext4 update does not receive Wic's generated /data fstab entry.
+mkdir -p /data
+if ! findmnt -n -M /data >/dev/null; then
+    mount /dev/mmcblk0p4 /data
+fi
+[ "$(findmnt -n -o SOURCE /data)" = /dev/mmcblk0p4 ]
+id=$(cat /proc/sys/kernel/random/boot_id)
+out="/data/boot-$id.log"
+printf 'root=%s boot=%s\n' "$root" "$id" > "$out"
+for attempt in 1 2 3 4 5; do
+    if journalctl -q -b -u pi-health -o cat --no-pager | grep -Eq '^uptime_s=[0-9.]+ mem_available_kib=[0-9]+$'; then
+        echo "sample-ok" >> "$out"
+        exit 0
+    fi
+    sleep 2
+done
+journalctl -b -u pi-health -n 20 --no-pager >> "$out"
+echo "sample-missing" >> "$out"
+sync
+if [ "$root" = /dev/mmcblk0p3 ]; then
+    systemctl --no-block reboot
+fi
