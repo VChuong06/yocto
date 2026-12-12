@@ -1,0 +1,15 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "brcm,bcm2712";
+    fragment@0 {
+        target-path = "/";
+        __overlay__ {
+            pi-lab {
+                compatible = "training,pi-lab";
+                status = "okay";
+            };
+        };
+    };
+};

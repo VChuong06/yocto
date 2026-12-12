@@ -1,0 +1,14 @@
+build/
+tmp/
+downloads/
+sstate-cache/
+*.wic*
+*.ext4
+*.o
+*.ko
+*.dtbo
+*.key
+*.pem
+__pycache__/
+/applications/pi-health
+/applications/read-device
